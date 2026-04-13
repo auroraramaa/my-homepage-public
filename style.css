@@ -1,0 +1,195 @@
+body {
+  background: #b8c8d9;
+  font-family: Arial, sans-serif;
+  color: #1f2a36;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 40px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 16px;
+  margin-bottom: 0;
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.settings-btn {
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 20px;
+}
+
+.left-column,
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dashboard-card {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: bold;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.dashboard-card > div:last-child,
+.dashboard-card > #weatherWidget,
+.dashboard-card > #currencyWidget,
+.dashboard-card > #jokeWidget,
+.dashboard-card > #adviceWidget,
+.dashboard-card > #cityCard {
+  padding: 14px;
+}
+
+.blue-card {
+  background: #2f4667;
+  color: white;
+}
+
+.cyan-card {
+  background: #45c0df;
+  color: #062533;
+}
+
+.green-card {
+  background: #456e52;
+  color: white;
+}
+
+.white-card {
+  background: #f4f4f4;
+  color: #222;
+}
+
+.yellow-card {
+  background: #f6d97b;
+  color: #222;
+}
+
+.pink-card {
+  background: #d888af;
+  color: #222;
+}
+
+.chat-top {
+  display: flex;
+  gap: 8px;
+  padding: 14px 14px 0 14px;
+}
+
+.chat-input {
+  flex: 1;
+  border: 1px solid #cfcfcf;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+
+.go-btn {
+  background: #607697;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.chat-response-box {
+  background: white;
+  margin: 10px 14px 0 14px;
+  padding: 12px;
+  border-radius: 8px;
+  min-height: 90px;
+  white-space: pre-wrap;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.powered-text {
+  color: #7a7a7a;
+  font-size: 12px;
+  padding: 6px 14px 14px 14px;
+}
+
+.weather-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.weather-icon {
+  font-size: 40px;
+  line-height: 1;
+}
+
+.weather-info {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.error {
+  color: darkred;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.currency-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 15px;
+}
+
+.currency-list li {
+  margin-bottom: 6px;
+}
+
+.joke-text,
+.advice-text {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.form-control {
+  font-size: 15px;
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+@media (max-width: 900px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+}
