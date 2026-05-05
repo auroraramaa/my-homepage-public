@@ -21,10 +21,14 @@ function setupSaveButton() {
     const weatherKey = document.getElementById("weatherApiKey").value.trim();
     const ollamaKey = document.getElementById("ollamaApiKey").value.trim();
     const city = document.getElementById("cityInput").value.trim();
+    const todoApiUrl = document.getElementById("todoApiUrl").value.trim();
+    const todoApiKey = document.getElementById("todoApiKey").value.trim();
 
     localStorage.setItem("weatherApiKey", weatherKey);
     localStorage.setItem("ollamaApiKey", ollamaKey);
     localStorage.setItem("city", city);
+    localStorage.setItem("todoApiUrl", todoApiUrl);
+    localStorage.setItem("todoApiKey", todoApiKey);
 
     document.getElementById("settingsMessage").innerHTML = "Inställningar sparade!";
     loadAllWidgets();
@@ -52,6 +56,7 @@ function loadAllWidgets() {
   loadCurrency();
   loadJoke();
   loadAdvice();
+  loadTodos();
 }
 
 function loadCityCard() {
@@ -265,4 +270,106 @@ async function sendChatMessage() {
     console.log("Chat error:", error);
     output.innerHTML = "Fel vid kontakt med chatbot.";
   }
+}function getTodoApiUrl() {
+  return localStorage.getItem("todoApiUrl") || "http://localhost:8081";
 }
+
+function getTodoApiKey() {
+  return localStorage.getItem("todoApiKey") || "test123";
+}
+
+function setupTodoButton() {
+  document.getElementById("addTodoBtn").addEventListener("click", function () {
+    alert("Knappen funkar");
+    addTodo();
+  });
+}
+
+async function loadTodos() {
+  const list = document.getElementById("todoList");
+  list.innerHTML = "Laddar todos...";
+
+  try {
+    const response = await fetch(`${getTodoApiUrl()}/todos`, {
+      headers: {
+        "x-api-key": getTodoApiKey()
+      }
+    });
+
+    const todos = await response.json();
+    list.innerHTML = "";
+
+    todos.forEach(function (todo) {
+      const li = document.createElement("li");
+      li.className = "todo-item";
+
+      li.innerHTML = `
+        <span class="${todo.done ? "todo-done" : ""}">
+          ${todo.title} (${todo.category_name})
+        </span>
+      `;
+
+      const doneButton = document.createElement("button");
+      doneButton.textContent = "Done";
+      doneButton.className = "small-btn";
+      doneButton.onclick = function () {
+        markTodoDone(todo.id);
+      };
+
+      const deleteButton = document.createElement("button");
+      deleteButton.textContent = "Delete";
+      deleteButton.className = "small-btn delete-btn";
+      deleteButton.onclick = function () {
+        deleteTodo(todo.id);
+      };
+
+      li.appendChild(doneButton);
+      li.appendChild(deleteButton);
+      list.appendChild(li);
+    });
+  } catch (error) {
+    list.innerHTML = "Kunde inte ladda todos.";
+  }
+}
+
+  async function addTodo() {
+    const title = document.getElementById("todoInput").value.trim();
+    const categoryId = document.getElementById("todoCategory").value;
+
+    if (title === "") {
+      alert("Skriv en todo först.");
+      return;
+    }
+
+    await fetch(`${getTodoApiUrl()}/todos?title=${encodeURIComponent(title)}&category_id=${categoryId}`, {
+      method: "POST",
+      headers: {
+        "x-api-key": getTodoApiKey()
+      }
+    });
+
+    document.getElementById("todoInput").value = "";
+    loadTodos();
+  }
+
+  async function markTodoDone(id) {
+    await fetch(`${getTodoApiUrl()}/todos/${id}`, {
+      method: "PUT",
+      headers: {
+        "x-api-key": getTodoApiKey()
+      }
+    });
+
+    loadTodos();
+  }
+
+  async function deleteTodo(id) {
+    await fetch(`${getTodoApiUrl()}/todos/${id}`, {
+      method: "DELETE",
+      headers: {
+        "x-api-key": getTodoApiKey()
+      }
+    });
+
+    loadTodos();
+  }
