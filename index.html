@@ -24,66 +24,72 @@
     </div>
 
     <div class="main-grid">
-    
-      <div class="left-column">
 
-        <div class="dashboard-card blue-card">
-          <div class="card-title">Min stad</div>
-          <div id="cityCard">Helsinki, FI</div>
-        </div>
+  <div class="left-column">
 
-        <div class="dashboard-card cyan-card">
-          <div class="card-title" id="weatherTitle">Väder</div>
-          <div id="weatherWidget">Laddar väder...</div>
-        </div>
+    <div class="dashboard-card blue-card">
+      <div class="card-title">Min stad</div>
+      <div id="cityCard">Helsinki, FI</div>
+    </div>
 
-        <div class="dashboard-card green-card">
-          <div class="card-title">1 € i olika valutor</div>
-          <div id="currencyWidget">Laddar valuta...</div>
-        </div>
+    <div class="dashboard-card cyan-card">
+      <div class="card-title" id="weatherTitle">Väder</div>
+      <div id="weatherWidget">Laddar väder...</div>
+    </div>
 
-         <div class="dashboard-card todo-card">
-           <div class="card-title">ToDo</div>
-<div class="todo-content">
-        <input id="todoInput" type="text" class="form-control" placeholder="Ny todo...">
+    <div class="dashboard-card green-card">
+      <div class="card-title">1 € i olika valutor</div>
+      <div id="currencyWidget">Laddar valuta...</div>
+    </div>
+
+    <div class="dashboard-card todo-card">
+      <div class="card-title">ToDo List</div>
+
+      <div class="todo-content">
+        <input id="todoInput" type="text" class="form-control" placeholder="New ToDo...">
 
         <select id="todoCategory" class="form-control mt-2">
+          <option value="">Choose a category</option>
           <option value="1">Work</option>
           <option value="2">School</option>
           <option value="3">Home</option>
         </select>
 
-        <button id="addTodoBtn" class="go-btn mt-2">Add</button>
+        <button id="addTodoBtn" class="save-btn mt-2">Add</button>
 
         <ul id="todoList" class="todo-list"></ul>
       </div>
     </div>
-   </div>
 
-      <div class="right-column">
-        <div class="dashboard-card white-card">
-          <div class="card-title">Ask Me Anything</div>
+  </div>
 
-          <div class="chat-top">
-            <input id="chatInput" type="text" class="chat-input" placeholder="What are you?">
-            <button id="sendChatBtn" class="go-btn">Go!</button>
-          </div>
+  <div class="right-column">
 
-          <div id="chatResponse" class="chat-response-box">Svar visas här...</div>
-          <div class="powered-text">Powered by AI</div>
-        </div>
+    <div class="dashboard-card white-card">
+      <div class="card-title">Ask Me Anything</div>
 
-        <div class="dashboard-card yellow-card">
-          <div class="card-title">Dagens skämt</div>
-          <div id="jokeWidget">Laddar skämt...</div>
-        </div>
-
-        <div class="dashboard-card pink-card">
-          <div class="card-title">Dagens råd</div>
-          <div id="adviceWidget">Laddar råd...</div>
-        </div>
+      <div class="chat-top">
+        <input id="chatInput" type="text" class="chat-input" placeholder="What are you?">
+        <button id="sendChatBtn" class="go-btn">Go!</button>
       </div>
+
+      <div id="chatResponse" class="chat-response-box">Svar visas här...</div>
+      <div class="powered-text">Powered by AI</div>
     </div>
+
+    <div class="dashboard-card yellow-card">
+      <div class="card-title">Dagens skämt</div>
+      <div id="jokeWidget">Laddar skämt...</div>
+    </div>
+
+    <div class="dashboard-card pink-card">
+      <div class="card-title">Dagens råd</div>
+      <div id="adviceWidget">Laddar råd...</div>
+    </div>
+
+  </div>
+
+</div>
   </div>
 
   <div class="modal fade" id="settingsModal" tabindex="-1" aria-hidden="true">

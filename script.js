@@ -280,6 +280,7 @@ function getTodoApiKey() {
 
 function setupTodoButton() {
   document.getElementById("addTodoBtn").addEventListener("click", function () {
+
     addTodo();
   });
 }
@@ -302,36 +303,48 @@ async function loadTodos() {
       const li = document.createElement("li");
       li.className = "todo-item";
 
-      li.innerHTML = `
-        <span class="${todo.done ? "todo-done" : ""}">
-          ${todo.title} (${todo.category_name})
-        </span>
-      `;
+      const text = document.createElement("span");
+      text.textContent = todo.title;
 
-      const doneButton = document.createElement("button");
-      doneButton.textContent = "Done";
-      doneButton.className = "small-btn";
-      doneButton.onclick = function () {
+      if (todo.done) {
+        text.className = "todo-done";
+      }
+
+      const badge = document.createElement("span");
+      badge.textContent = todo.category_name;
+      badge.className = "category-badge " + todo.category_name.toLowerCase();
+
+      const left = document.createElement("div");
+      left.className = "todo-text-area";
+      left.appendChild(text);
+      left.appendChild(badge);
+
+      const checkButton = document.createElement("button");
+      checkButton.textContent = "✓";
+      checkButton.className = "icon-btn check-btn";
+      checkButton.onclick = function () {
         markTodoDone(todo.id);
       };
 
       const deleteButton = document.createElement("button");
-      deleteButton.textContent = "Delete";
-      deleteButton.className = "small-btn delete-btn";
+      deleteButton.textContent = "✕";
+      deleteButton.className = "icon-btn x-btn";
+
       deleteButton.onclick = function () {
-        deleteTodo(todo.id);
-      };
+  {
+    deleteTodo(todo.id);
+  }
+};
 
-      const actions = document.createElement("div");
-    actions.className = "todo-actions";
+      const right = document.createElement("div");
+      right.className = "todo-actions";
+      right.appendChild(checkButton);
+      right.appendChild(deleteButton);
 
-    actions.appendChild(doneButton);
-    actions.appendChild(deleteButton);
-
-    li.appendChild(actions);
-    list.appendChild(li);
-        });
-        
+      li.appendChild(left);
+      li.appendChild(right);
+      list.appendChild(li);
+    });
   } catch (error) {
     list.innerHTML = "Kunde inte ladda todos.";
   }
@@ -341,10 +354,10 @@ async function loadTodos() {
     const title = document.getElementById("todoInput").value.trim();
     const categoryId = document.getElementById("todoCategory").value;
 
-    if (title === "") {
-      alert("Skriv en todo först.");
-      return;
-    }
+    if (categoryId === "") {
+  alert("Choose a category first.");
+  return;
+}
 
     await fetch(`${getTodoApiUrl()}/todos?title=${encodeURIComponent(title)}&category_id=${categoryId}`, {
       method: "POST",

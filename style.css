@@ -1,19 +1,16 @@
 body {
-  background: #b99fb1;
-  font-family: Arial, sans-serif;
-  color: #807486;
+  background: #ddddde;
+  font-family: 'Krona One', sans-serif;
+  color: #102338;
   margin: 0;
   padding: 20px;
 }
+
 h1 {
   font-family: 'Berkshire Swash', cursive;
   font-size: 44px;
   margin-bottom: 6px;
   color: #25394e;
-}
-.subtitle {
-  font-size: 16px;
-  margin-bottom: 0;
 }
 
 .top-row {
@@ -33,23 +30,17 @@ h1 {
 .main-grid {
   display: grid;
   grid-template-columns: 260px 1fr;
-  gap: 20px;
+  gap: 24px;
+  align-items: start;
 }
 
-.left-column {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  background: hsl(0, 17%, 92%); /* NY färg */
-  padding: 12px;
-  border-radius: 10px;
-}
-
+.left-column,
 .right-column {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
+
 .dashboard-card {
   border-radius: 8px;
   overflow: hidden;
@@ -87,6 +78,11 @@ h1 {
   color: rgb(29, 78, 11);
 }
 
+.todo-card {
+  background: #dacede;
+  color: #572e63;
+}
+
 .white-card {
   background: #a56b4c4a;
   color: #712c09;
@@ -116,13 +112,16 @@ h1 {
   font-size: 14px;
 }
 
-.go-btn {
+.go-btn,
+.save-btn {
   background: #750505;
   color: white;
   border: none;
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 14px;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 12px;
+  cursor: pointer;
+  width: fit-content;
 }
 
 .chat-response-box {
@@ -150,12 +149,23 @@ h1 {
 
 .weather-icon {
   font-size: 40px;
-  line-height: 1;
 }
 
-.weather-info {
+.weather-info,
+.joke-text,
+.advice-text,
+.currency-list {
   font-size: 15px;
   line-height: 1.4;
+}
+
+.currency-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.currency-list li {
+  margin-bottom: 6px;
 }
 
 .error {
@@ -164,26 +174,87 @@ h1 {
   font-size: 14px;
 }
 
-.currency-list {
-  margin: 0;
-  padding-left: 18px;
-  font-size: 15px;
-}
-
-.currency-list li {
-  margin-bottom: 6px;
-}
-
-.joke-text,
-.advice-text {
-  font-size: 15px;
-  line-height: 1.4;
-}
-
 .form-control {
   font-size: 15px;
   border-radius: 10px;
   padding: 8px 10px;
+}
+
+.todo-content {
+  padding: 14px;
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px 0;
+}
+
+.todo-item {
+  background: white;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.todo-text-area {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.category-badge {
+  font-size: 10px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  color: white;
+}
+
+.category-badge.work {
+  background: #c97246;
+}
+
+.category-badge.school {
+  background: #d394c0;
+}
+
+.category-badge.home {
+  background: #0690e6;
+}
+
+.category-badge.other {
+  background: #806a89;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.icon-btn {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.check-btn {
+  color: #1f6feb;
+}
+
+.x-btn {
+  color: #b00020;
+}
+
+.todo-done {
+  text-decoration: line-through;
+  opacity: 0.6;
 }
 
 @media (max-width: 900px) {
@@ -194,66 +265,4 @@ h1 {
   h1 {
     font-size: 32px;
   }
-
-  .subtitle {
-    font-size: 14px;
-  }
-
-.todo-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 10px;
-  gap: 10px;
-}
-
-.todo-item span {
-  margin-top: 5px;
-}
-
-}
-
-.todo-actions {
-  display: flex;
-  gap: 3px;
-}
-
-.small-btn {
-  border: none;
-  border-radius: 6px;
-  padding: 4px 10px;
-  font-size: 12px;
-  cursor: pointer;
-  background: #56844d;
-  color: white;
-  transition: 0.2s;
-}
-
-.small-btn:hover {
-  opacity: 0.85;
-}
-
-.delete-btn {
-  background: #901508;
-}
-
-.delete-btn:hover {
-  background: #c0392b;
-}
-
-.todo-done {
-  text-decoration: line-through;
-  opacity: 0.6;
-}
-
-.todo-card {
-  background: #dacede;
-   color: #572e63;
-}
-body {
-  background: #ddddde;
-  font-family: 'Krona One', sans-serif;
-  color: #102338;
-  margin: 0;
-  padding: 10px;
 }
