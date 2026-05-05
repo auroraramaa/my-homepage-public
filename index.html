@@ -22,7 +22,9 @@
     </div>
 
     <div class="main-grid">
+    
       <div class="left-column">
+
         <div class="dashboard-card blue-card">
           <div class="card-title">Min stad</div>
           <div id="cityCard">Helsinki, FI</div>
@@ -37,8 +39,25 @@
           <div class="card-title">1 € i olika valutor</div>
           <div id="currencyWidget">Laddar valuta...</div>
         </div>
-      </div>
 
+         <div class="dashboard-card todo-card">
+           <div class="card-title">ToDo</div>
+<div class="todo-content">
+        <input id="todoInput" type="text" class="form-control" placeholder="Ny todo...">
+
+        <select id="todoCategory" class="form-control mt-2">
+          <option value="1">Work</option>
+          <option value="2">School</option>
+          <option value="3">Home</option>
+        </select>
+
+        <button id="addTodoBtn" class="go-btn mt-2">Add</button>
+
+        <ul id="todoList" class="todo-list"></ul>
+      </div>
+    </div>
+   </div>
+   
       <div class="right-column">
         <div class="dashboard-card white-card">
           <div class="card-title">Ask Me Anything</div>
@@ -89,6 +108,15 @@
             <label class="form-label">Stad</label>
             <input type="text" id="cityInput" class="form-control" placeholder="t.ex. Helsinki">
           </div>
+
+        <div class="mb-3">
+          <label class="form-label">ToDo API URL</label>
+          <input type="text" id="todoApiUrl" class="form-control" placeholder="http://localhost:8081">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">ToDo API key</label>
+          <input type="text" id="todoApiKey" class="form-control" placeholder="test123">
+        </div>
 
           <div id="settingsMessage" class="mt-2"></div>
         </div>
