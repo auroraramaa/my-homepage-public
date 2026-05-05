@@ -280,7 +280,6 @@ function getTodoApiKey() {
 
 function setupTodoButton() {
   document.getElementById("addTodoBtn").addEventListener("click", function () {
-    alert("Knappen funkar");
     addTodo();
   });
 }
