@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", function () {
   loadSavedSettings();
   setupSaveButton();
   setupChatButton();
+  setupTodoButton();
   loadAllWidgets();
 });
 
@@ -9,6 +10,8 @@ function loadSavedSettings() {
   document.getElementById("weatherApiKey").value = localStorage.getItem("weatherApiKey") || "";
   document.getElementById("ollamaApiKey").value = localStorage.getItem("ollamaApiKey") || "";
   document.getElementById("cityInput").value = localStorage.getItem("city") || "Helsinki";
+  document.getElementById("todoApiUrl").value = localStorage.getItem("todoApiUrl") || "http://localhost:8081";
+  document.getElementById("todoApiKey").value = localStorage.getItem("todoApiKey") || "test123";
 }
 
 function setupSaveButton() {
