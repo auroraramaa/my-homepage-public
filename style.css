@@ -1,17 +1,16 @@
 body {
-  background: #b8c8d9;
+  background: #b99fb1;
   font-family: Arial, sans-serif;
-  color: #1f2a36;
+  color: #807486;
   margin: 0;
   padding: 20px;
 }
-
 h1 {
-  font-size: 40px;
-  font-weight: bold;
-  margin-bottom: 4px;
+  font-family: 'Berkshire Swash', cursive;
+  font-size: 44px;
+  margin-bottom: 6px;
+  color: #25394e;
 }
-
 .subtitle {
   font-size: 16px;
   margin-bottom: 0;
@@ -37,13 +36,20 @@ h1 {
   gap: 20px;
 }
 
-.left-column,
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: hsl(0, 17%, 92%); /* NY färg */
+  padding: 12px;
+  border-radius: 10px;
+}
+
 .right-column {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
-
 .dashboard-card {
   border-radius: 8px;
   overflow: hidden;
@@ -54,7 +60,7 @@ h1 {
   font-size: 16px;
   font-weight: bold;
   padding: 10px 14px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .dashboard-card > div:last-child,
@@ -67,33 +73,33 @@ h1 {
 }
 
 .blue-card {
-  background: #2f4667;
-  color: white;
+  background: #94a9b3;
+  color: rgb(51, 54, 61);
 }
 
 .cyan-card {
-  background: #45c0df;
-  color: #062533;
+  background: #a2d9e7;
+  color: #377c9c;
 }
 
 .green-card {
-  background: #456e52;
-  color: white;
+  background: #9cc68c;
+  color: rgb(29, 78, 11);
 }
 
 .white-card {
-  background: #f4f4f4;
-  color: #222;
+  background: #a56b4c4a;
+  color: #712c09;
 }
 
 .yellow-card {
-  background: #f6d97b;
-  color: #222;
+  background: #f4f4b7;
+  color: #710202;
 }
 
 .pink-card {
-  background: #d888af;
-  color: #222;
+  background: #e3c2d2;
+  color: #802e70;
 }
 
 .chat-top {
@@ -111,7 +117,7 @@ h1 {
 }
 
 .go-btn {
-  background: #607697;
+  background: #750505;
   color: white;
   border: none;
   border-radius: 8px;
@@ -192,4 +198,62 @@ h1 {
   .subtitle {
     font-size: 14px;
   }
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  gap: 10px;
+}
+
+.todo-item span {
+  margin-top: 5px;
+}
+
+}
+
+.todo-actions {
+  display: flex;
+  gap: 3px;
+}
+
+.small-btn {
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  background: #56844d;
+  color: white;
+  transition: 0.2s;
+}
+
+.small-btn:hover {
+  opacity: 0.85;
+}
+
+.delete-btn {
+  background: #901508;
+}
+
+.delete-btn:hover {
+  background: #c0392b;
+}
+
+.todo-done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.todo-card {
+  background: #dacede;
+   color: #572e63;
+}
+body {
+  background: #ddddde;
+  font-family: 'Krona One', sans-serif;
+  color: #102338;
+  margin: 0;
+  padding: 10px;
 }

@@ -322,10 +322,16 @@ async function loadTodos() {
         deleteTodo(todo.id);
       };
 
-      li.appendChild(doneButton);
-      li.appendChild(deleteButton);
-      list.appendChild(li);
-    });
+      const actions = document.createElement("div");
+    actions.className = "todo-actions";
+
+    actions.appendChild(doneButton);
+    actions.appendChild(deleteButton);
+
+    li.appendChild(actions);
+    list.appendChild(li);
+        });
+        
   } catch (error) {
     list.innerHTML = "Kunde inte ladda todos.";
   }
