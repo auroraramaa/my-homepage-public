@@ -98,8 +98,8 @@ async function loadWeather() {
   const title = document.getElementById("weatherTitle");
   const city = localStorage.getItem("city") || "Helsinki";
 
-  title.innerHTML = `Väder ${city}`;
-  widget.innerHTML = "Laddar väder...";
+  title.innerHTML = `Weather in ${city}`;
+  widget.innerHTML = "Loading weather...";
 
   try {
     const geoResponse = await fetch(
