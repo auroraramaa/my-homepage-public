@@ -10,7 +10,7 @@ function loadSavedSettings() {
   document.getElementById("weatherApiKey").value = localStorage.getItem("weatherApiKey") || "";
   document.getElementById("ollamaApiKey").value = localStorage.getItem("ollamaApiKey") || "";
   document.getElementById("cityInput").value = localStorage.getItem("city") || "Helsinki";
-  document.getElementById("todoApiUrl").value = localStorage.getItem("todoApiUrl") || "http://localhost:8081";
+  document.getElementById("todoApiUrl").value = localStorage.getItem("todoApiUrl") || "https://todo-api-public-project1-rahti.2.rahtiapp.fi";
   document.getElementById("todoApiKey").value = localStorage.getItem("todoApiKey") || "test123";
 }
 
@@ -271,7 +271,7 @@ async function sendChatMessage() {
     output.innerHTML = "Fel vid kontakt med chatbot.";
   }
 }function getTodoApiUrl() {
-  return localStorage.getItem("todoApiUrl") || "http://localhost:8081";
+  return localStorage.getItem("todoApiUrl") || "https://todo-api-public-project1-rahti.2.rahtiapp.fi";
 }
 
 function getTodoApiKey() {
